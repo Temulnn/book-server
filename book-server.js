@@ -1,0 +1,162 @@
+import express from "express";
+const app = express();
+export const BOOKS = [
+  {
+    id: 1,
+    title: "Бяцхан ханхүү",
+    author: "Антуан де Сент-Экзюпери",
+    emoji: "🌹",
+    genre: "kids",
+    genreName: "Хүүхдийн",
+    pages: 96,
+    price: 15000,
+  },
+  {
+    id: 2,
+    title: "Харри Поттер",
+    author: "Жоан Роулинг",
+    emoji: "🧙",
+    genre: "kids",
+    genreName: "Хүүхдийн",
+    pages: 320,
+    price: 35000,
+  },
+  {
+    id: 3,
+    title: "Робинзон Крузо",
+    author: "Даниел Дефо",
+    emoji: "🏝️",
+    genre: "kids",
+    genreName: "Хүүхдийн",
+    pages: 280,
+    price: 24000,
+  },
+  {
+    id: 4,
+    title: "Шерлок Холмс",
+    author: "Артур Конан Дойл",
+    emoji: "🔍",
+    genre: "novel",
+    genreName: "Роман",
+    pages: 300,
+    price: 28000,
+  },
+  {
+    id: 5,
+    title: "Алхимич",
+    author: "Пауло Коэльо",
+    emoji: "✨",
+    genre: "novel",
+    genreName: "Роман",
+    pages: 190,
+    price: 22000,
+  },
+  {
+    id: 6,
+    title: "Өвгөн ба тэнгис",
+    author: "Эрнест Хемингуэй",
+    emoji: "🌊",
+    genre: "novel",
+    genreName: "Роман",
+    pages: 120,
+    price: 18000,
+  },
+  {
+    id: 7,
+    title: "1984",
+    author: "Жорж Оруэлл",
+    emoji: "👁️",
+    genre: "novel",
+    genreName: "Роман",
+    pages: 330,
+    price: 30000,
+  },
+  {
+    id: 8,
+    title: "Тунгалаг Тамир",
+    author: "Ч. Лодойдамба",
+    emoji: "🏞️",
+    genre: "novel",
+    genreName: "Роман",
+    pages: 600,
+    price: 40000,
+  },
+  {
+    id: 9,
+    title: "Атомын дадал",
+    author: "Жеймс Клир",
+    emoji: "⚛️",
+    genre: "self",
+    genreName: "Өөрийгөө хөгжүүлэх",
+    pages: 320,
+    price: 39000,
+  },
+  {
+    id: 10,
+    title: "Баян аав, ядуу аав",
+    author: "Роберт Кийосаки",
+    emoji: "💰",
+    genre: "self",
+    genreName: "Өөрийгөө хөгжүүлэх",
+    pages: 240,
+    price: 32000,
+  },
+  {
+    id: 11,
+    title: "Sapiens",
+    author: "Юваль Ной Харари",
+    emoji: "🧬",
+    genre: "history",
+    genreName: "Түүх",
+    pages: 450,
+    price: 45000,
+  },
+  {
+    id: 12,
+    title: "Монголын нууц товчоо",
+    author: "Тодорхойгүй",
+    emoji: "📜",
+    genre: "history",
+    genreName: "Түүх",
+    pages: 280,
+    price: 25000,
+  },
+];
+app.get("/", (req, res) => {
+  res.json(`okey`);
+});
+
+app.get("/books/:id", (req, res) => {
+  const id = req.params.id;
+  if (id === "random") {
+    findRandom(req, res);
+  } else {
+    const foundBook = BOOKS.find((book) => {
+      return book.id === Number(id);
+    });
+    res.json(foundBook);
+  }
+});
+
+app.get("/books", (req, res) => {
+  const { genre, maxPrice } = req.query;
+  if (!genre) {
+    if (!maxPrice) {
+      return res.json(BOOKS);
+    } else {
+      const maxBook = BOOKS.filter((books) => {
+        return books.price <= maxPrice;
+      });
+      res.json(maxBook);
+    }
+  } else {
+    const genBook = BOOKS.filter((books) => {
+      return books.genre === genre;
+    });
+    res.json(genBook);
+  }
+});
+
+app.listen(4000, () => {
+  console.log(`http://localhost:4000`);
+});
